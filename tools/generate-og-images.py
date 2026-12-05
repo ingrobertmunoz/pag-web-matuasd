@@ -100,6 +100,12 @@ PAGES = {
         "π",
     ),
     # Artículos del blog que no tienen portada propia
+    "criptografia-poscuantica": (
+        "Matemáticas y seguridad",
+        "Criptografía poscuántica",
+        "El riesgo cuántico para RSA y las curvas elípticas, y los nuevos estándares.",
+        "ℤ",
+    ),
     "desempeno-analitico-laboratorios": (
         "Investigación UASD",
         "Desempeño analítico en 37 laboratorios",

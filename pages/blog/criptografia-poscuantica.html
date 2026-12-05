@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Por qué un computador cuántico rompería RSA y las curvas elípticas, qué tan cerca está y qué algoritmos poscuánticos los reemplazan: ML-KEM, ML-DSA y SLH-DSA.">
+    <title>Criptografía poscuántica: el riesgo cuántico y los algoritmos que vienen - Blog MATUASD</title>
+    <link rel="icon" type="image/png" href="../../img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MATUASD">
+    <meta property="og:locale" content="es_DO">
+    <meta property="og:title" content="Criptografía poscuántica: el riesgo cuántico y los algoritmos que vienen - Blog MATUASD">
+    <meta property="og:description" content="Por qué un computador cuántico rompería RSA y las curvas elípticas, qué tan cerca está y qué algoritmos poscuánticos los reemplazan: ML-KEM, ML-DSA y SLH-DSA.">
+    <meta property="og:image" content="https://www.matuasd.com/pages/img/og/criptografia-poscuantica.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Criptografía poscuántica: el riesgo cuántico y los algoritmos que vienen - Blog MATUASD">
+    <meta property="og:url" content="https://www.matuasd.com/pages/blog/criptografia-poscuantica.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Criptografía poscuántica: el riesgo cuántico y los algoritmos que vienen - Blog MATUASD">
+    <meta name="twitter:description" content="Por qué un computador cuántico rompería RSA y las curvas elípticas, qué tan cerca está y qué algoritmos poscuánticos los reemplazan: ML-KEM, ML-DSA y SLH-DSA.">
+    <meta name="twitter:image" content="https://www.matuasd.com/pages/img/og/criptografia-poscuantica.png">
+    <meta name="twitter:image:alt" content="Criptografía poscuántica: el riesgo cuántico y los algoritmos que vienen - Blog MATUASD">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__container">
+            <a href="../../index.html" class="header__logo">
+                <img src="../../img/logo.png" alt="Logo MATUASD" class="header__logo-img">
+                <span class="header__logo-text">MATUASD</span>
+            </a>
+            <nav class="nav">
+                <button class="nav__toggle" aria-label="Toggle navigation">
+                    <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+                </button>
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="../../index.html" class="nav__link">Inicio</a></li>
+                    <li class="nav__item"><a href="./index.html" class="nav__link">Blog</a></li>
+                    <li class="nav__item"><a href="../programas.html" class="nav__link">Programas</a></li>
+                    <li class="nav__item nav__item--dropdown">
+                        <button class="nav__link nav__dropdown-toggle" aria-expanded="false">
+                            Clases <span class="dropdown-arrow">▼</span>
+                        </button>
+                        <ul class="nav__dropdown">
+                            <li><a href="../matematica-basica.html" class="nav__dropdown-link">Matemática Básica</a></li>
+                            <li><a href="../calculo-1.html" class="nav__dropdown-link">Cálculo I</a></li>
+                            <li><a href="../calculo-2.html" class="nav__dropdown-link">Cálculo II</a></li>
+                            <li><a href="../matematica-financiera.html" class="nav__dropdown-link">Mat. Financiera</a></li>
+                            <li><a href="../matematica-tecnologia.html" class="nav__dropdown-link">Mat. y Tecnología</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav__item"><a href="../calculadora-financiera.html" class="nav__link">Calculadora Financiera</a></li>
+                    <li class="nav__item"><a href="../monibot014.html" class="nav__link">Monibot014</a></li>
+                    <li class="nav__item"><a href="../contacto.html" class="nav__link">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="margin-top: var(--header-height);">
+        <div class="container" style="padding-top: var(--spacing-lg);">
+            <ul class="breadcrumb">
+                <li class="breadcrumb__item"><a href="../../index.html" class="breadcrumb__link">Inicio</a></li>
+                <li class="breadcrumb__item"><a href="./index.html" class="breadcrumb__link">Blog</a></li>
+                <li class="breadcrumb__item">Criptografía poscuántica</li>
+            </ul>
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <article class="blog-article" style="max-width: 800px; margin: 0 auto;">
+                    <header style="text-align: center; margin-bottom: var(--spacing-3xl);">
+                        <img src="../img/og/criptografia-poscuantica.png"
+                            alt="Criptografía poscuántica: el riesgo cuántico para RSA y las curvas elípticas, y los nuevos estándares"
+                            style="width: 100%; height: auto; border-radius: var(--border-radius-lg); margin-bottom: var(--spacing-xl);">
+
+                        <div class="article-meta"
+                            style="display: flex; justify-content: center; gap: var(--spacing-lg); flex-wrap: wrap; margin-bottom: var(--spacing-lg);">
+                            <span style="color: var(--color-gray-dark);">📅 4 de diciembre, 2026</span>
+                            <span class="badge badge--primary">Matemáticas</span>
+                            <span style="color: var(--color-gray-dark);">Por: Equipo MATUASD</span>
+                        </div>
+
+                        <h1 style="color: var(--color-primary); margin-bottom: var(--spacing-lg);">Criptografía
+                            poscuántica: el riesgo cuántico y los algoritmos que vienen</h1>
+                    </header>
+
+                    <div class="article-content" style="line-height: 1.8; font-size: var(--font-size-lg);">
+                        <!-- RESUMEN PRINCIPAL -->
+                        <p
+                            style="font-size: var(--font-size-xl); color: var(--color-primary); font-weight: 600; margin-bottom: var(--spacing-xl);">
+                            Un computador cuántico suficientemente grande rompería RSA y la criptografía de curvas
+                            elípticas, que hoy protegen casi todo Internet. Esa máquina aún no existe, pero las
+                            estimaciones de lo que haría falta para construirla no dejan de bajar, y el mundo ya fijó
+                            fechas para migrar a algoritmos poscuánticos.
+                        </p>
+
+                        <p>
+                            Este artículo resume, a diciembre de 2026, de dónde viene el riesgo, qué tan cerca está,
+                            qué algoritmos lo sustituyen y qué pasó en las últimas semanas, incluido un resultado
+                            matemático sobre retículos que dio mucho de qué hablar.
+                        </p>
+
+                        <!-- SECCIÓN 1 -->
+                        <h2 style="color: var(--color-primary); margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">
+                            ¿Por qué la computación cuántica amenaza la criptografía actual?</h2>
+
+                        <p>
+                            La criptografía de clave pública descansa en problemas que un computador clásico no sabe
+                            resolver en tiempo razonable: <strong>factorizar</strong> un número de 2048 bits (RSA) o
+                            calcular un <strong>logaritmo discreto</strong> en una curva elíptica (ECDH, ECDSA). En 1994,
+                            Peter Shor demostró que un computador cuántico resuelve ambos en <strong>tiempo
+                            polinomial</strong>. No es una mejora gradual: el problema pasa de inviable a tratable.
+                        </p>
+
+                        <p>
+                            La criptografía simétrica (AES) y las funciones hash (SHA-2, SHA-3) salen mucho mejor
+                            paradas. El algoritmo de Grover solo da una aceleración cuadrática en la búsqueda, así que
+                            basta con usar claves suficientemente largas: AES-256 se considera seguro en la era
+                            cuántica.
+                        </p>
+
+                        <h3 style="color: var(--color-secondary); margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md);">
+                            📉 Las estimaciones no dejan de bajar</h3>
+                        <p>
+                            La pregunta práctica es cuántos qubits físicos (ruidosos, con corrección de errores) haría
+                            falta para romper RSA-2048. La respuesta ha cambiado mucho en pocos años:
+                        </p>
+                        <ul style="margin: var(--spacing-lg) 0; padding-left: var(--spacing-xl);">
+                            <li><strong>2019, Gidney y Ekerå:</strong> unos 20 millones de qubits, unas 8 horas.</li>
+                            <li><strong>Mayo de 2025, Gidney (Google Quantum AI):</strong> menos de 1 millón de qubits,
+                                menos de una semana.</li>
+                            <li><strong>Febrero de 2026, Iceberg Quantum:</strong> menos de 100 000 qubits con códigos
+                                qLDPC (una simulación, no un experimento).</li>
+                            <li><strong>Marzo de 2026, Google Quantum AI:</strong> el logaritmo discreto en curvas
+                                elípticas de 256 bits, como las de Bitcoin, con menos de 500 000 qubits, en minutos.</li>
+                        </ul>
+                        <p>
+                            Ningún computador actual se acerca a esas cifras: los procesadores de hoy tienen del orden
+                            de cientos de qubits físicos. Pero cada mejora algorítmica acorta la distancia sin
+                            necesidad de construir más hardware.
+                        </p>
+
+                        <h3 style="color: var(--color-secondary); margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md);">
+                            🗄️ «Cosechar ahora, descifrar después»</h3>
+                        <p>
+                            El riesgo no empieza el día en que exista la máquina. Un adversario puede guardar hoy
+                            tráfico cifrado y descifrarlo dentro de diez años. Para datos que deben seguir siendo
+                            secretos mucho tiempo, como historiales médicos, secretos de Estado o propiedad
+                            intelectual, la amenaza ya es actual. Las autoridades europeas consideran probable que
+                            estos ataques ya estén ocurriendo.
+                        </p>
+
+                        <!-- SECCIÓN 2 -->
+                        <h2 style="color: var(--color-primary); margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">
+                            Los algoritmos poscuánticos</h2>
+
+                        <p>
+                            La criptografía <em>poscuántica</em> no usa computadores cuánticos: son algoritmos clásicos,
+                            que corren en cualquier teléfono o servidor, basados en problemas que ni siquiera un
+                            computador cuántico sabe resolver eficientemente. Tras una competencia abierta iniciada en
+                            2016, el NIST de Estados Unidos publicó en agosto de 2024 sus tres primeros estándares, y
+                            hay dos más en camino:
+                        </p>
+
+                        <div style="overflow-x: auto; margin: var(--spacing-xl) 0;">
+                            <table
+                                style="width: 100%; border-collapse: collapse; border-radius: var(--border-radius-md); overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-size: var(--font-size-base);">
+                                <thead>
+                                    <tr style="background: var(--color-primary); color: white;">
+                                        <th style="padding: var(--spacing-sm) var(--spacing-md); text-align: left;">Estándar</th>
+                                        <th style="padding: var(--spacing-sm) var(--spacing-md); text-align: left;">Uso</th>
+                                        <th style="padding: var(--spacing-sm) var(--spacing-md); text-align: left;">Base matemática</th>
+                                        <th style="padding: var(--spacing-sm) var(--spacing-md); text-align: left;">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);"><strong>ML-KEM</strong> (Kyber), FIPS 203</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Intercambio de claves</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Retículos modulares (Module-LWE)</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Final, 2024</td>
+                                    </tr>
+                                    <tr style="background: var(--color-gray-light);">
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);"><strong>ML-DSA</strong> (Dilithium), FIPS 204</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Firma digital</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Retículos modulares</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Final, 2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);"><strong>SLH-DSA</strong> (SPHINCS+), FIPS 205</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Firma digital</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Funciones hash</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Final, 2024</td>
+                                    </tr>
+                                    <tr style="background: var(--color-gray-light);">
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);"><strong>FN-DSA</strong> (Falcon)</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Firma digital compacta</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Retículos NTRU</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">En estandarización</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);"><strong>HQC</strong></td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Intercambio de claves (respaldo)</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Códigos correctores de errores</td>
+                                        <td style="padding: var(--spacing-sm) var(--spacing-md);">Seleccionado en 2025, en estandarización</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p>
+                            HQC se eligió precisamente porque <strong>no</strong> depende de retículos: si algún día
+                            se descubriera una debilidad en ML-KEM, habría una alternativa con otra base matemática.
+                            Por la misma razón, el NIST lleva en paralelo una ronda de firmas adicionales; en mayo de
+                            2026 pasó a nueve candidatos a la tercera ronda.
+                        </p>
+
+                        <!-- CAJA MATEMÁTICA -->
+                        <div
+                            style="padding: var(--spacing-lg); background: var(--color-gray-light); border-left: 4px solid var(--color-secondary); border-radius: var(--border-radius-md); margin: var(--spacing-xl) 0;">
+                            <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-md);">🧮 La idea de
+                                fondo: aprender con errores</h3>
+                            <p>
+                                El problema <em>Learning With Errors</em> (LWE) pide recuperar un vector secreto
+                                <strong>s</strong> a partir de
+                                <span style="font-family: var(--font-mono); white-space: nowrap;">b = A·s + e (mod q)</span>,
+                                donde <strong>A</strong> es una matriz pública aleatoria y <strong>e</strong> un
+                                pequeño error. Sin el error sería álgebra lineal de primer curso, resuelta con
+                                eliminación gaussiana. Con él, equivale a encontrar vectores cortos en un retículo de
+                                dimensión alta, algo para lo que no se conoce ningún algoritmo eficiente, ni clásico ni
+                                cuántico. ML-KEM y ML-DSA usan una versión estructurada (<em>Module-LWE</em>) cuyas
+                                entradas son polinomios, lo que hace las claves mucho más pequeñas.
+                            </p>
+                        </div>
+
+                        <!-- SECCIÓN 3 -->
+                        <h2 style="color: var(--color-primary); margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">
+                            Lo que pasó en las últimas semanas</h2>
+
+                        <h3 style="color: var(--color-secondary); margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md);">
+                            📅 El NIST fija el calendario (27 de octubre)</h3>
+                        <p>
+                            El NIST publicó la versión final del informe <strong>IR 8547</strong>: los algoritmos de
+                            clave pública vulnerables a un computador cuántico, como RSA y las curvas elípticas, quedan
+                            <strong>desaconsejados después de 2030</strong> y <strong>prohibidos después de
+                            2035</strong> en sus estándares. Se suma a la hoja de ruta de la Unión Europea (empezar a
+                            migrar antes de que termine 2026, infraestructura crítica en 2030, el resto en lo posible
+                            en 2035) y a la del Reino Unido (planes en 2028, sistemas prioritarios en 2031, todo en
+                            2035).
+                        </p>
+
+                        <h3 style="color: var(--color-secondary); margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md);">
+                            🇪🇺 Europa propone una Ley Cuántica (25 de noviembre)</h3>
+                        <p>
+                            La Comisión Europea presentó su propuesta de <em>Quantum Act</em>. Entre otras cosas,
+                            obligaría a las administraciones públicas a exigir soluciones compatibles con
+                            criptografía poscuántica en ciertas compras digitales. Aún debe aprobarla el Parlamento y
+                            el Consejo.
+                        </p>
+
+                        <h3 style="color: var(--color-secondary); margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md);">
+                            🔬 Un algoritmo cuántico nuevo para retículos (30 de noviembre)</h3>
+                        <p>
+                            Anthropic publicó cuatro artículos sobre retículos, descubiertos con ayuda de un modelo de
+                            IA y verificados formalmente en el asistente de demostraciones Lean&nbsp;4. El resultado
+                            principal es un algoritmo cuántico que resuelve <em>Module-LWE</em> en tiempo
+                            <strong>cuasipolinomial</strong> cuando el rango del módulo es fijo: justamente el
+                            problema detrás de ML-KEM y ML-DSA.
+                        </p>
+                        <p>
+                            ¿Están rotos los estándares? <strong>No.</strong> El propio repositorio aclara que «los
+                            resultados son asintóticos y los algoritmos no son prácticos para los parámetros de
+                            ML-KEM y ML-DSA». El <em>Cryptography Incident Review Group</em>, un grupo independiente
+                            de criptógrafos que revisó el trabajo antes de su publicación, lo calificó de
+                            «galáctico»: para los parámetros reales cuesta mucho más que los ataques ya conocidos. La
+                            mejora aparece cuando crece el grado del anillo, mientras que estos estándares lo fijan
+                            en 256 y suben la seguridad aumentando el rango. Tampoco mejora ningún ataque clásico ni
+                            afecta a los retículos sin estructura.
+                        </p>
+                        <p>
+                            Aun así, es una noticia matemática de primer orden: es la primera vez que la estructura
+                            algebraica que hace eficientes a estos esquemas da a un computador cuántico una ventaja
+                            asintótica real. El grupo de revisión espera que el ataque se perfeccione y concluye que
+                            <strong>no es motivo para frenar la migración</strong>, sino para hacerla con más cuidado.
+                        </p>
+
+                        <!-- INFOGRAFÍA / RESUMEN -->
+                        <div
+                            style="padding: var(--spacing-xl); border: 4px solid var(--color-secondary); border-radius: var(--border-radius-lg); margin: var(--spacing-2xl) 0;">
+                            <h3 style="color: var(--color-primary); margin-bottom: var(--spacing-md); text-align: center;">
+                                ⏱️ Lo esencial en 30 segundos</h3>
+                            <ul style="margin: 0; padding-left: var(--spacing-xl);">
+                                <li><strong>En riesgo:</strong> RSA, Diffie-Hellman y las curvas elípticas (ECDH,
+                                    ECDSA, EdDSA).</li>
+                                <li><strong>Resisten:</strong> AES-256 y SHA-2/SHA-3 con tamaños adecuados.</li>
+                                <li><strong>Reemplazos:</strong> ML-KEM para claves; ML-DSA, SLH-DSA y pronto FN-DSA
+                                    para firmas; HQC como respaldo.</li>
+                                <li><strong>Fechas:</strong> el NIST desaconseja RSA y curvas elípticas después de 2030 y
+                                    los prohíbe después de 2035.</li>
+                                <li><strong>Hoy:</strong> ningún computador cuántico puede romper RSA-2048, pero los
+                                    datos robados hoy podrían descifrarse mañana.</li>
+                            </ul>
+                        </div>
+
+                        <!-- LISTA -->
+                        <h2 style="color: var(--color-primary); margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">
+                            ¿Qué conviene hacer?</h2>
+
+                        <p>
+                            La migración ya está en marcha: los principales navegadores y OpenSSH usan por defecto un
+                            intercambio de claves híbrido que combina X25519 con ML-KEM. Para una institución, las
+                            recomendaciones coinciden en cuatro pasos:
+                        </p>
+
+                        <ul style="margin: var(--spacing-lg) 0; padding-left: var(--spacing-xl);">
+                            <li><strong>Inventariar:</strong> saber dónde se usa RSA o curvas elípticas (certificados,
+                                VPN, firmas, bases de datos).</li>
+                            <li><strong>Priorizar:</strong> empezar por los datos que deben seguir siendo secretos más
+                                allá de 2030.</li>
+                            <li><strong>Usar esquemas híbridos:</strong> combinar un algoritmo clásico con uno
+                                poscuántico, de bases matemáticas distintas, para no depender de uno solo.</li>
+                            <li><strong>Diseñar con agilidad:</strong> que cambiar de algoritmo sea una configuración y
+                                no una reescritura, porque el criptoanálisis seguirá avanzando.</li>
+                        </ul>
+
+                        <!-- CONCLUSIÓN -->
+                        <div
+                            style="padding: var(--spacing-xl); background: var(--color-primary); color: white; border-radius: var(--border-radius-lg); margin: var(--spacing-2xl) 0; text-align: center;">
+                            <h3 style="margin-bottom: var(--spacing-md);">🎯 Conclusión</h3>
+                            <p style="font-size: var(--font-size-lg); margin: 0;">
+                                La amenaza cuántica es una cuestión de fechas, no de si ocurrirá. La respuesta ya está
+                                escrita en matemáticas: retículos, códigos y funciones hash. El reto de los próximos
+                                años no es inventar algoritmos, sino migrar a tiempo y con la flexibilidad suficiente
+                                para cambiarlos si la matemática nos sorprende de nuevo.
+                            </p>
+                        </div>
+
+                        <!-- FUENTES -->
+                        <h2 style="color: var(--color-primary); margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">
+                            Fuentes</h2>
+                        <ul style="margin: 0 0 var(--spacing-lg); padding-left: var(--spacing-xl); font-size: var(--font-size-base);">
+                            <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank"
+                                    rel="noopener noreferrer" style="color: var(--color-secondary);">NIST: proyecto de
+                                    criptografía poscuántica</a></li>
+                            <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank"
+                                    rel="noopener noreferrer" style="color: var(--color-secondary);">NIST IR 8547: Transition
+                                    to Post-Quantum Cryptography Standards (final, 27/10/2026)</a></li>
+                            <li><a href="https://cirg.org/statements/1/" target="_blank" rel="noopener noreferrer"
+                                    style="color: var(--color-secondary);">Cryptography Incident Review Group: evaluación
+                                    inicial de los resultados sobre retículos (30/11/2026)</a></li>
+                            <li><a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank"
+                                    rel="noopener noreferrer" style="color: var(--color-secondary);">Anthropic: cuatro
+                                    artículos sobre retículos, formalizados en Lean 4</a></li>
+                            <li><a href="https://thequantuminsider.com/2026/03/31/q-day-just-got-closer-three-papers-in-three-months-are-rewriting-the-quantum-threat-timeline/"
+                                    target="_blank" rel="noopener noreferrer" style="color: var(--color-secondary);">The
+                                    Quantum Insider: estimaciones de recursos para RSA-2048 y curvas elípticas</a></li>
+                            <li><a href="https://www.cryptonext-security.com/en/blog/wide-angle-this-month-in-cryptography-november-2026/"
+                                    target="_blank" rel="noopener noreferrer" style="color: var(--color-secondary);">CryptoNext:
+                                    resumen de noviembre de 2026 (Quantum Act, reguladores financieros)</a></li>
+                        </ul>
+                    </div>
+
+                    <footer
+                        style="margin-top: var(--spacing-3xl); padding-top: var(--spacing-xl); border-top: 2px solid var(--color-gray-light);">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--spacing-md);">
+                            <a href="./index.html" class="btn btn--outline">← Volver al Blog</a>
+
+                            <div style="display: flex; gap: var(--spacing-md);">
+                                <span style="color: var(--color-gray-dark); font-size: var(--font-size-sm);">Compartir:</span>
+                                <a href="https://www.instagram.com/matuasdrd" target="_blank" rel="noopener noreferrer" style="color: var(--color-secondary); text-decoration: none;">📷 Instagram</a>
+                                <a href="https://www.youtube.com/@matuasdrd" target="_blank" rel="noopener noreferrer" style="color: var(--color-secondary); text-decoration: none;">▶️ YouTube</a>
+                                <a href="mailto:matuasdrd@gmail.com" style="color: var(--color-secondary); text-decoration: none;">✉️ Email</a>
+                            </div>
+                        </div>
+                    </footer>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__section-title">MATUASD</h3>
+                    <p style="color: var(--color-gray-medium); line-height: 1.8;">Portal educativo de MATUASD.</p>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__section-title">Enlaces Rápidos</h3>
+                    <ul class="footer__list">
+                        <li class="footer__list-item"><a href="../../index.html" class="footer__link">Inicio</a></li>
+                        <li class="footer__list-item"><a href="./index.html" class="footer__link">Blog</a></li>
+                        <li class="footer__list-item"><a href="../contacto.html" class="footer__link">Contacto</a></li>
+                        <li class="footer__list-item"><a href="../aviso-legal.html" class="footer__link">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__section-title">Recursos</h3>
+                    <ul class="footer__list">
+                        <li class="footer__list-item"><a href="../matematica-basica.html" class="footer__link">Matemática Básica</a></li>
+                        <li class="footer__list-item"><a href="../calculo-1.html" class="footer__link">Cálculo I</a></li>
+                        <li class="footer__list-item"><a href="../calculo-2.html" class="footer__link">Cálculo II</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h3 class="footer__section-title">Contacto</h3>
+                    <ul class="footer__list">
+                        <li class="footer__list-item"><a href="../contacto.html" class="footer__link">Contacto</a></li>
+                        <li class="footer__list-item" style="color: var(--color-gray-medium);">📍 UASD, Santo Domingo, RD</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span data-year>2024</span> MATUASD. Todos los derechos reservados.</p>
+                <div class="footer__social">
+                    <a href="https://www.instagram.com/matuasdrd" target="_blank" rel="noopener noreferrer" class="footer__social-link" title="Instagram: @matuasdrd"><span style="font-size: 1.5rem;">📷</span></a>
+                    <a href="https://www.youtube.com/@matuasdrd" target="_blank" rel="noopener noreferrer" class="footer__social-link" title="YouTube: @matuasdrd"><span style="font-size: 1.5rem;">▶️</span></a>
+                    <a href="#" class="footer__social-link" title="LinkedIn: Próximamente"><span style="font-size: 1.5rem;">💼</span></a>
+                    <a href="mailto:matuasdrd@gmail.com" class="footer__social-link" title="Email: matuasdrd@gmail.com"><span style="font-size: 1.5rem;">✉️</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/main.js"></script>
+</body>
+</html>
