@@ -158,6 +158,13 @@ python3 tools/sync-og-tags.py           # aplica las etiquetas
 
 **`tools/generate-og-images.py`** renders `tools/og/template.html` with headless Chrome into branded 1200×630 PNGs in `pages/img/og/`. Pages that have no cover image of their own get one here. Add a `slug: (eyebrow, título, subtítulo, motivo)` entry to the `PAGES` dict, then run it. Use `--force` to regenerate, `--only <slug>` for one.
 
+On this machine the browser is the Chromium **snap**, which cannot read `/tmp`, where the script writes the HTML it renders. Run it with a `TMPDIR` the snap can see:
+
+```bash
+mkdir -p ~/snap/chromium/common/tmp
+TMPDIR=~/snap/chromium/common/tmp python3 tools/generate-og-images.py
+```
+
 **`tools/sync-og-tags.py`** rewrites the `og:`/`twitter:` block in every page, taking `<title>` and `<meta name="description">` as the source of truth. It picks the image in this order:
 1. the page's existing `og:image`, if it isn't the logo;
 2. `pages/img/og/<slug>.png` (the branded image);
