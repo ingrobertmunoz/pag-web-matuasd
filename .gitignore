@@ -252,3 +252,6 @@ pages/blog/presentacion-drones-ia/preparar_*.py
 !pages/blog/presentacion-drones-ia/vendor/katex/dist/
 !pages/blog/presentacion-drones-ia/vendor/**/*.min.js
 !pages/blog/presentacion-drones-ia/vendor/**/*.min.css
+
+# Originales del Manual MAT-014: solo se publica la copia protegida de resources/Matematica-Basica/
+resources/soporte/Manual 014/

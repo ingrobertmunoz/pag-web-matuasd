@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Recursos de Matemática Básica - MATUASD">
+    <meta name="description" content="Manual de Práctica MAT-014 y presentaciones de clase de Matemática Básica (UASD) - MATUASD">
     <title>Matemática Básica - MATUASD</title>
     
     <link rel="icon" type="image/png" href="../img/logo.png">
@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="MATUASD">
     <meta property="og:locale" content="es_DO">
     <meta property="og:title" content="Matemática Básica - MATUASD">
-    <meta property="og:description" content="Recursos de Matemática Básica - MATUASD">
+    <meta property="og:description" content="Manual de Práctica MAT-014 y presentaciones de clase de Matemática Básica (UASD) - MATUASD">
     <meta property="og:image" content="https://www.matuasd.com/pages/img/og/matematica-basica.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
     <meta property="og:url" content="https://www.matuasd.com/pages/matematica-basica.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Matemática Básica - MATUASD">
-    <meta name="twitter:description" content="Recursos de Matemática Básica - MATUASD">
+    <meta name="twitter:description" content="Manual de Práctica MAT-014 y presentaciones de clase de Matemática Básica (UASD) - MATUASD">
     <meta name="twitter:image" content="https://www.matuasd.com/pages/img/og/matematica-basica.png">
     <meta name="twitter:image:alt" content="Matemática Básica - MATUASD">
 </head>
@@ -88,40 +88,106 @@
 
         <section class="section">
             <div class="container">
-                <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl); padding: var(--spacing-lg); background: var(--color-gray-light); border-radius: var(--border-radius-md);">
-                    <div style="flex: 1; min-width: 250px;">
-                        <input type="text" id="search-resources" placeholder="Buscar recursos..." style="width: 100%; padding: var(--spacing-sm) var(--spacing-md); border: 2px solid var(--color-gray-medium); border-radius: var(--border-radius-md); font-size: var(--font-size-base);">
+                <div class="class-tabs" role="tablist" aria-label="Material de Matemática Básica">
+                    <button type="button" class="class-tabs__tab" role="tab" id="tab-manual" aria-controls="panel-manual" aria-selected="true">
+                        <span class="class-tabs__icon" aria-hidden="true">📘</span>
+                        <span class="class-tabs__label">Manual MAT-014</span>
+                        <span class="class-tabs__hint">Manual de práctica y fe de erratas</span>
+                    </button>
+                    <button type="button" class="class-tabs__tab" role="tab" id="tab-presentaciones" aria-controls="panel-presentaciones" aria-selected="false" tabindex="-1">
+                        <span class="class-tabs__icon" aria-hidden="true">🎞️</span>
+                        <span class="class-tabs__label">Presentaciones de clase</span>
+                        <span class="class-tabs__hint">Unidades del curso en PDF</span>
+                    </button>
+                </div>
+
+                <!-- Panel: Manual -->
+                <div class="class-tabs__panel" role="tabpanel" id="panel-manual" aria-labelledby="tab-manual">
+                    <div class="doc-shelf">
+                        <article class="doc-card doc-card--featured">
+                            <button type="button" class="doc-card__cover"
+                                    data-pdf="../resources/Matematica-Basica/manual-mat-014.pdf"
+                                    data-pdf-title="Manual de Práctica · Matemática Básica MAT-014"
+                                    aria-label="Abrir el Manual de Práctica MAT-014">
+                                <img src="./img/manual-mat-014-portada.jpg" alt="Portada del Manual de Práctica de Matemática Básica MAT-014" width="680" height="880" loading="lazy">
+                            </button>
+                            <div class="doc-card__body">
+                                <div class="doc-card__badges">
+                                    <span class="badge badge--primary">MAT-014</span>
+                                    <span class="badge badge--outline">🔒 Solo lectura</span>
+                                </div>
+                                <h2 class="doc-card__title">Manual de Práctica · Matemática Básica</h2>
+                                <p class="doc-card__authors">Cristino Castillo, Elaine Segura, Francisca Medrano, Dionisio Peralta e Hilario Meléndez · Escuela de Matemáticas, Facultad de Ciencias, UASD</p>
+                                <p class="doc-card__text">El manual de la asignatura, transcrito con las 47 erratas del original ya corregidas. Cada corrección aparece resaltada en color para distinguirla del texto original:</p>
+                                <ul class="doc-card__legend">
+                                    <li><span class="doc-card__swatch doc-card__swatch--math" aria-hidden="true"></span> Amarillo: error matemático</li>
+                                    <li><span class="doc-card__swatch doc-card__swatch--format" aria-hidden="true"></span> Azul: error de formato</li>
+                                </ul>
+                                <p class="doc-card__meta">📄 PDF · 130 páginas · consulta en línea</p>
+                                <div class="doc-card__actions">
+                                    <button type="button" class="btn btn--primary"
+                                            data-pdf="../resources/Matematica-Basica/manual-mat-014.pdf"
+                                            data-pdf-title="Manual de Práctica · Matemática Básica MAT-014">Abrir manual</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="doc-card">
+                            <div class="doc-card__badges">
+                                <span class="badge badge--primary">MAT-014</span>
+                                <span class="badge badge--outline">🖨️ Imprimible</span>
+                            </div>
+                            <div class="doc-card__icon" aria-hidden="true">📝</div>
+                            <h2 class="doc-card__title">Desviaciones de impresión</h2>
+                            <p class="doc-card__text">Las 47 erratas detectadas en el manual impreso: página, ejercicio, lo que dice el original y su corrección. Útil si estudias con el ejemplar físico.</p>
+                            <p class="doc-card__meta">📄 PDF · 3 páginas</p>
+                            <div class="doc-card__actions">
+                                <button type="button" class="btn btn--outline"
+                                        data-pdf="../resources/Matematica-Basica/desviaciones-impresion-mat-014.pdf"
+                                        data-pdf-title="Desviaciones de impresión · Manual MAT-014"
+                                        data-pdf-print="true">Ver e imprimir</button>
+                            </div>
+                        </article>
                     </div>
+                </div>
 
-                    <div style="display: flex; gap: var(--spacing-md); align-items: center; flex-wrap: wrap;">
-                        <select id="sort-resources" style="padding: var(--spacing-sm) var(--spacing-md); border: 2px solid var(--color-gray-medium); border-radius: var(--border-radius-md); font-size: var(--font-size-base);">
-                            <option value="date-newest">Más recientes</option>
-                            <option value="date-oldest">Más antiguos</option>
-                            <option value="name-asc">Nombre A-Z</option>
-                            <option value="name-desc">Nombre Z-A</option>
-                            <option value="type">Por tipo</option>
-                        </select>
+                <!-- Panel: Presentaciones de clase -->
+                <div class="class-tabs__panel" role="tabpanel" id="panel-presentaciones" aria-labelledby="tab-presentaciones" hidden>
+                    <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl); padding: var(--spacing-lg); background: var(--color-gray-light); border-radius: var(--border-radius-md);">
+                        <div style="flex: 1; min-width: 250px;">
+                            <input type="text" id="search-resources" placeholder="Buscar recursos..." style="width: 100%; padding: var(--spacing-sm) var(--spacing-md); border: 2px solid var(--color-gray-medium); border-radius: var(--border-radius-md); font-size: var(--font-size-base);">
+                        </div>
 
-                        <div style="display: flex; gap: var(--spacing-xs); background: white; padding: var(--spacing-xs); border-radius: var(--border-radius-md); border: 2px solid var(--color-gray-medium);">
-                            <button data-view="grid" class="btn-view active" style="padding: var(--spacing-sm); background: var(--color-primary); color: white; border: none; border-radius: var(--border-radius-sm); cursor: pointer;">⊞</button>
-                            <button data-view="list" class="btn-view" style="padding: var(--spacing-sm); background: transparent; color: var(--color-primary); border: none; border-radius: var(--border-radius-sm); cursor: pointer;">☰</button>
+                        <div style="display: flex; gap: var(--spacing-md); align-items: center; flex-wrap: wrap;">
+                            <select id="sort-resources" style="padding: var(--spacing-sm) var(--spacing-md); border: 2px solid var(--color-gray-medium); border-radius: var(--border-radius-md); font-size: var(--font-size-base);">
+                                <option value="date-newest">Más recientes</option>
+                                <option value="date-oldest">Más antiguos</option>
+                                <option value="name-asc">Nombre A-Z</option>
+                                <option value="name-desc">Nombre Z-A</option>
+                                <option value="type">Por tipo</option>
+                            </select>
+
+                            <div style="display: flex; gap: var(--spacing-xs); background: white; padding: var(--spacing-xs); border-radius: var(--border-radius-md); border: 2px solid var(--color-gray-medium);">
+                                <button data-view="grid" class="btn-view active" style="padding: var(--spacing-sm); background: var(--color-primary); color: white; border: none; border-radius: var(--border-radius-sm); cursor: pointer;">⊞</button>
+                                <button data-view="list" class="btn-view" style="padding: var(--spacing-sm); background: transparent; color: var(--color-primary); border: none; border-radius: var(--border-radius-sm); cursor: pointer;">☰</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div style="margin-bottom: var(--spacing-md); color: var(--color-gray-dark);">
-                    <span id="resources-count">Cargando...</span>
-                </div>
+                    <div style="margin-bottom: var(--spacing-md); color: var(--color-gray-dark);">
+                        <span id="resources-count">Cargando...</span>
+                    </div>
 
-                <div id="resources-container" 
-                     data-resources='[
-                       {"title": "Unidad I. Números Reales Parte I", "type": "PDF", "date": "2024-10-20", "size": "1.2 MB", "url": "../resources/Matematica-Basica/Unidad I. Números Reales Parte I.pdf", "description": "Introducción a los números reales: propiedades, operaciones y axiomas fundamentales"},
-                       {"title": "Unidad I. Números Reales Parte II", "type": "PDF", "date": "2024-10-20", "size": "1.1 MB", "url": "../resources/Matematica-Basica/Unidad I. Números Reales Parte II.pdf", "description": "Segunda parte del estudio de números reales: aplicaciones y ejercicios"},
-                       {"title": "Unidad II. Expresiones Algebraicas Parte I", "type": "PDF", "date": "2024-10-18", "size": "1.3 MB", "url": "../resources/Matematica-Basica/Unidad II. Expresiones Algebraicas Parte I.pdf", "description": "Expresiones algebraicas: simplificación, factorización y operaciones básicas"},
-                       {"title": "Unidad II. Expresiones Algebraicas Parte II", "type": "PDF", "date": "2024-10-18", "size": "1.4 MB", "url": "../resources/Matematica-Basica/Unidad II. Expresiones Algebraicas Parte II.pdf", "description": "Continuación de expresiones algebraicas: casos especiales y aplicaciones"},
-                       {"title": "Unidad III. Ecuaciones e Inecuaciones", "type": "PDF", "date": "2024-10-15", "size": "1.5 MB", "url": "../resources/Matematica-Basica/Unidad III. Ecuaciones e Inecuaciones.pdf", "description": "Resolución de ecuaciones e inecuaciones lineales y cuadráticas"},
-                       {"title": "Unidad IV. Función Real Parte I", "type": "PDF", "date": "2024-10-22", "size": "0.6 MB", "url": "../resources/Matematica-Basica/Unidad IV. Función Real Parte I.pdf", "description": "Introducción a las funciones reales: definición, dominio, rango y representación gráfica"}
-                     ]'>
+                    <div id="resources-container" 
+                         data-resources='[
+                           {"title": "Unidad I. Números Reales Parte I", "type": "PDF", "date": "2024-10-20", "size": "1.2 MB", "url": "../resources/Matematica-Basica/Unidad I. Números Reales Parte I.pdf", "description": "Introducción a los números reales: propiedades, operaciones y axiomas fundamentales"},
+                           {"title": "Unidad I. Números Reales Parte II", "type": "PDF", "date": "2024-10-20", "size": "1.1 MB", "url": "../resources/Matematica-Basica/Unidad I. Números Reales Parte II.pdf", "description": "Segunda parte del estudio de números reales: aplicaciones y ejercicios"},
+                           {"title": "Unidad II. Expresiones Algebraicas Parte I", "type": "PDF", "date": "2024-10-18", "size": "1.3 MB", "url": "../resources/Matematica-Basica/Unidad II. Expresiones Algebraicas Parte I.pdf", "description": "Expresiones algebraicas: simplificación, factorización y operaciones básicas"},
+                           {"title": "Unidad II. Expresiones Algebraicas Parte II", "type": "PDF", "date": "2024-10-18", "size": "1.4 MB", "url": "../resources/Matematica-Basica/Unidad II. Expresiones Algebraicas Parte II.pdf", "description": "Continuación de expresiones algebraicas: casos especiales y aplicaciones"},
+                           {"title": "Unidad III. Ecuaciones e Inecuaciones", "type": "PDF", "date": "2024-10-15", "size": "1.5 MB", "url": "../resources/Matematica-Basica/Unidad III. Ecuaciones e Inecuaciones.pdf", "description": "Resolución de ecuaciones e inecuaciones lineales y cuadráticas"},
+                           {"title": "Unidad IV. Función Real Parte I", "type": "PDF", "date": "2024-10-22", "size": "0.6 MB", "url": "../resources/Matematica-Basica/Unidad IV. Función Real Parte I.pdf", "description": "Introducción a las funciones reales: definición, dominio, rango y representación gráfica"}
+                         ]'>
+                    </div>
                 </div>
             </div>
         </section>
@@ -176,8 +242,36 @@
     <script src="../js/navigation.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/resources.js"></script>
+    <script type="module" src="../js/pdf-viewer.js"></script>
     <script>
         new ResourcesManager('../resources/Matematica-Basica/');
+
+        // Pestañas Manual / Presentaciones. El hash (#manual, #presentaciones)
+        // permite enlazar directamente a cada una.
+        (function () {
+            const tabs = Array.from(document.querySelectorAll('.class-tabs__tab'));
+            const select = (tab, focus) => {
+                tabs.forEach(t => {
+                    const on = t === tab;
+                    t.setAttribute('aria-selected', String(on));
+                    t.tabIndex = on ? 0 : -1;
+                    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                });
+                if (focus) tab.focus();
+            };
+            tabs.forEach((tab, i) => {
+                tab.addEventListener('click', () => {
+                    select(tab);
+                    history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+                });
+                tab.addEventListener('keydown', e => {
+                    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                    if (step) select(tabs[(i + step + tabs.length) % tabs.length], true);
+                });
+            });
+            const fromHash = document.getElementById('tab-' + location.hash.slice(1));
+            select(tabs.includes(fromHash) ? fromHash : tabs[0]);
+        })();
     </script>
     <style>
         .btn-view.active { background: var(--color-primary) !important; color: white !important; }
