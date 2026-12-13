@@ -349,6 +349,32 @@ img {
   justify-content: center;
 }
 
+/* Enlace secundario bajo los botones del hero */
+.hero__extra {
+  margin-top: var(--spacing-lg);
+}
+
+.hero__manual-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-white);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.hero__manual-link:hover,
+.hero__manual-link:focus-visible {
+  background: rgba(255, 111, 0, 0.25);
+  border-color: var(--color-secondary);
+}
+
 /* Decoración geométrica del hero */
 .hero__decoration {
   position: absolute;
