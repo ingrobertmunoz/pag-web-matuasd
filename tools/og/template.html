@@ -102,6 +102,20 @@
     max-width: 27ch;
   }
 
+  /* Retrato opcional (PHOTOS en generate-og-images.py) */
+  .photo {
+    position: absolute;
+    right: 92px; top: 72px;
+    width: 330px; height: 474px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid #FF6F00;
+    box-shadow: 0 10px 36px rgba(0,0,0,.4);
+  }
+  /* Con retrato, el dominio va junto a la marca para no pisar la foto */
+  .photo ~ .wrap .domain { margin-left: 24px; }
+  .motif:has(~ .photo) { display: none; }
+
   .foot {
     display: flex;
     align-items: center;
@@ -135,6 +149,7 @@
   <div class="glow"></div>
   <div class="motif">{{MOTIF}}</div>
   <div class="accent"></div>
+  {{PHOTO}}
 
   <div class="wrap">
     <div>

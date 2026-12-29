@@ -100,6 +100,12 @@ PAGES = {
         "π",
     ),
     # Artículos del blog que no tienen portada propia
+    "desigualdades-burgess-andradis-luna": (
+        "Investigación UASD",
+        "Desigualdades de Burgess",
+        "Nuevo artículo de Andradis Luna en teoría de números.",
+        "χ",
+    ),
     "criptografia-poscuantica": (
         "Matemáticas y seguridad",
         "Criptografía poscuántica",
@@ -139,6 +145,12 @@ PAGES = {
 }
 
 
+# slug -> retrato que se muestra a la derecha de la imagen social (opcional)
+PHOTOS = {
+    "desigualdades-burgess-andradis-luna": ROOT / "pages" / "img" / "andradis-luna.jpg",
+}
+
+
 def size_class(title: str) -> str:
     """Reduce el tamano del titulo segun su longitud para que no desborde."""
     n = len(title)
@@ -160,7 +172,11 @@ def find_chrome() -> str:
 def render(chrome: str, slug: str, data: tuple, workdir: Path) -> Path:
     eyebrow, title, subtitle, motif = data
 
+    photo = PHOTOS.get(slug)
     markup = TEMPLATE.read_text(encoding="utf-8")
+    markup = markup.replace(
+        "{{PHOTO}}", f'<img class="photo" src="{photo.as_uri()}" alt="">' if photo else ""
+    )
     for token, value in {
         "{{EYEBROW}}": html.escape(eyebrow),
         "{{TITLE}}": html.escape(title),
@@ -191,7 +207,8 @@ def render(chrome: str, slug: str, data: tuple, workdir: Path) -> Path:
         check=True,
         capture_output=True,
     )
-    optimize(out)
+    if not photo:  # 256 colores degradan una fotografía
+        optimize(out)
     return out
 
 
